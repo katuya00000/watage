@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>もふもふ給餌 - Premium</title>
+  <meta name="description" content="ただ餌をあげるだけ。でも気持ちいい。写真ベースの高品質ブラウザゲーム。" />
+  <link rel="preload" as="image" href="./assets/dog_face.jpg">
+  <link rel="preload" as="image" href="./assets/dog_rest.jpg">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" role="img" aria-label="犬に餌をあげるゲーム"></canvas>
+
+    <div class="topbar" aria-hidden="true">
+      <div class="brand">
+        <div class="logo">🐾</div>
+        <div>
+          <div class="title">もふもふ給餌 <span class="badge">Premium</span></div>
+          <div class="subtitle">タップで落とす / 長押しで連投 / スワイプで投げる</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="chip"><span>スコア</span><b id="score">0</b></div>
+        <div class="chip"><span>コンボ</span><b id="combo">0</b></div>
+        <div class="chip"><span>ベスト</span><b id="best">0</b></div>
+        <button id="btnPause" class="icon" title="一時停止" aria-label="一時停止">⏸</button>
+      </div>
+    </div>
+
+    <div class="bottombar" aria-hidden="true">
+      <div class="meter">
+        <div class="meterRow">
+          <span class="label">満腹</span>
+          <span class="value" id="hungerText">78%</span>
+        </div>
+        <div class="meterTrack">
+          <div class="meterFill" id="hungerFill"></div>
+          <div class="meterGlow" id="hungerGlow"></div>
+        </div>
+        <div class="hint" id="mood">ごきげん</div>
+      </div>
+
+      <div class="pillbox">
+        <div class="pill">
+          <div class="pillTop">
+            <span>今日のごほうび</span>
+            <b id="treats">0</b>
+          </div>
+          <div class="pillSub" id="quest">10回食べさせよう</div>
+        </div>
+
+        <button id="btnSound" class="cta">🔊 ON</button>
+        <button id="btnReset" class="ghost">リセット</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="panel">
+        <div class="hero">
+          <div class="heroTitle">🐶 もふもふ給餌 Premium</div>
+          <div class="heroSub">“ただ餌をあげるだけ”を、気持ちよく。</div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>操作</h3>
+            <ul>
+              <li>タップ：その場所にフードを落とす</li>
+              <li>長押し：連投（小粒）</li>
+              <li>スワイプ：おやつを投げる（高得点）</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>ルール</h3>
+            <ul>
+              <li>口に入るとスコア+＆満腹回復</li>
+              <li>連続ヒットでコンボ倍率UP</li>
+              <li>おなかが減ると“おねだり顔”に</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="btnStart" class="primary">はじめる</button>
+          <button id="btnHow" class="ghost">口の位置を調整</button>
+        </div>
+
+        <div class="fine">※ローカルでもOK：このフォルダの <code>index.html</code> を開くだけ</div>
+      </div>
+
+      <div class="panel hidden" id="calib">
+        <div class="hero">
+          <div class="heroTitle">口の位置を調整</div>
+          <div class="heroSub">赤い輪が“判定”。だいたいでOK。</div>
+        </div>
+
+        <div class="card">
+          <div class="calibRow">
+            <label>X <input id="mx" type="range" min="0" max="100" value="51"></label>
+            <label>Y <input id="my" type="range" min="0" max="100" value="55"></label>
+            <label>R <input id="mr" type="range" min="2" max="16" value="7"></label>
+          </div>
+          <div class="calibBtns">
+            <button id="btnBack" class="ghost">戻る</button>
+            <button id="btnSave" class="primary">保存</button>
+          </div>
+          <div class="fine">保存すると次回から反映（端末に記憶）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
